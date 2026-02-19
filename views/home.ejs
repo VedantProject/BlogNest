@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('./partials/head') %>
+    <title>Homepage</title>
+    <style>
+      .truncate-multiline {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        /* Change this number for more/less lines */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    </style>
+</head>
+
+<body>
+  <%- include('./partials/nav') %>
+    <% if (locals.blogs) { %>
+      <div class="container mt-4">
+        <div class="row">
+          <% blogs.forEach(element=> { %>
+            <div class="col-md-3 mb-4">
+              <div class="card h-100" style="width: 100%;">
+                <img src="<%= element.coverImageURL %>" class="card-img-top" alt="...">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title">
+                    <%= element.title %>
+                  </h5>
+                  <p class="card-text truncate-multiline">
+                    <%= element.body %>
+                  </p>
+                  <a href="/blog/<%= element._id %>" class="btn btn-primary mt-auto">View</a>
+                </div>
+              </div>
+            </div>
+            <% }) %>
+        </div>
+      </div>
+
+
+      <% } %>
+
+
+        <%- include('./partials/script') %>
+</body>
+
+</html>
